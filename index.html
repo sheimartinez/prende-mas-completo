@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prendé - Gestión de Clubes Cannábicos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Mock Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Demo Context Selector -->
+    <div class="demo-selector">
+        <h4>Cambiar Vista (Demo)</h4>
+        <div class="demo-selector-btns">
+            <button class="btn btn-outline" onclick="window.location.hash='landing'">SaaS</button>
+            <button class="btn btn-primary" onclick="window.location.hash='admin'">Club</button>
+            <button class="btn btn-secondary" onclick="window.location.hash='socio'">Socio</button>
+        </div>
+    </div>
+
+    <div id="app">
+        <!-- VISTA 1: LANDING PAGE SAAS (VENTA) -->
+        <main id="view-landing" class="view active">
+            <div class="container">
+                <header class="landing-header">
+                    <div class="logo"><i class="fa-solid fa-leaf" style="color: var(--primary)"></i> Prendé</div>
+                    <nav class="flex gap-4">
+                        <button class="btn btn-outline" onclick="alert('Demo Login')">Iniciar Sesión</button>
+                        <button class="btn btn-primary" onclick="window.location.hash='admin'">Crear mi Club (7 días gratis)</button>
+                    </nav>
+                </header>
+
+                <section class="hero">
+                    <div class="badge badge-success mb-4">Software para Clubes Uruguayos 🇺🇾</div>
+                    <h1>El sistema que te ordena<br>el club en un día</h1>
+                    <p>Gestión administrativa en 2 clics para ti, con una app privada moderna y social para tus socios. Nos adaptamos al 100% a la Ley 19.172.</p>
+                    <button class="btn btn-primary btn-lg" onclick="window.location.hash='admin'" style="font-size: 1.25rem; padding: 16px 32px;">Empezar prueba de 7 días 🌱</button>
+                </section>
+
+                <section class="container" style="padding-bottom: 80px;">
+                    <h2 class="text-center" style="text-align: center; font-size: 2rem;">Planes pensados para cada etapa</h2>
+                    <div class="pricing-grid">
+                        <div class="card pricing-card">
+                            <h3>Plan Básico</h3>
+                            <div class="price">$1900<span style="font-size: 1rem; color: #666">/mes</span></div>
+                            <ul style="list-style: none; text-align: left; margin: 24px 0; color: #555" class="flex-col gap-2">
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Gestión de socios</li>
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Control de cuotas</li>
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Historial simple</li>
+                            </ul>
+                            <button class="btn btn-outline" style="width: 100%">Elegir Básico</button>
+                        </div>
+                        
+                        <div class="card pricing-card pro">
+                            <div class="badge badge-secondary" style="background: var(--secondary); color: white; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);">Más popular</div>
+                            <h3>Plan Pro</h3>
+                            <div class="price">$3500<span style="font-size: 1rem; color: #666">/mes</span></div>
+                            <ul style="list-style: none; text-align: left; margin: 24px 0; color: #555" class="flex-col gap-2">
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Todo el Plan Básico</li>
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Comunidad estilo red social</li>
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Publicación de novedades</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%">Elegir Pro</button>
+                        </div>
+                        
+                        <div class="card pricing-card">
+                            <h3>Plan Premium</h3>
+                            <div class="price">$5200<span style="font-size: 1rem; color: #666">/mes</span></div>
+                            <ul style="list-style: none; text-align: left; margin: 24px 0; color: #555" class="flex-col gap-2">
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Todo el Plan Pro</li>
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Tienda digital de accesorios</li>
+                                <li><i class="fa-solid fa-check" style="color: var(--success)"></i> Branding personalizado</li>
+                            </ul>
+                            <button class="btn btn-outline" style="width: 100%">Elegir Premium</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- VISTA 2: PANEL DE ADMIN (CLUB) -->
+        <main id="view-admin" class="view">
+            <div class="admin-layout">
+                <aside class="admin-sidebar">
+                    <div class="logo"><i class="fa-solid fa-leaf" style="color: var(--primary)"></i> Prendé</div>
+                    <div class="badge badge-warning mt-4" style="text-align: center;">Prueba: 7 días restantes</div>
+                    <nav class="admin-nav">
+                        <a href="#" class="nav-item active"><i class="fa-solid fa-house" style="width: 24px"></i> Inicio</a>
+                        <a href="#" class="nav-item"><i class="fa-solid fa-users" style="width: 24px"></i> Socios</a>
+                        <a href="#" class="nav-item"><i class="fa-solid fa-money-bill" style="width: 24px"></i> Cuotas</a>
+                        <a href="#" class="nav-item"><i class="fa-solid fa-bullhorn" style="width: 24px"></i> Publicar</a>
+                    </nav>
+                </aside>
+                
+                <section class="admin-content">
+                    <header class="flex justify-between items-center mb-4">
+                        <h2>Panel del Club</h2>
+                        <button class="btn btn-primary" onclick="alert('Apertura de modal Agregar Socio')"><i class="fa-solid fa-plus mr-2" style="margin-right:8px;"></i> Agregar Socio</button>
+                    </header>
+
+                    <div class="admin-stats-grid">
+                        <div class="stat-card">
+                            <h3>Socios Activos</h3>
+                            <div class="value" id="stats-activos">42</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Cuotas Atrasadas</h3>
+                            <div class="value" style="color: var(--danger)" id="stats-deudas">5</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Próxima Cosecha estimada</h3>
+                            <div class="value">15 Oct</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="mb-4">Publicación Rápida</h3>
+                        <p class="text-muted" style="margin-bottom: 16px;">(Esta publicación aparecerá en el feed de los socios como aviso del club).</p>
+                        <textarea class="form-control" rows="3" style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; font-family: var(--font-base); resize: vertical;" placeholder="¿Qué novedad hay en el club?"></textarea>
+                        <div class="flex justify-between mt-4">
+                            <button class="btn btn-outline"><i class="fa-solid fa-image"></i> Adjuntar foto</button>
+                            <button class="btn btn-primary" onclick="alert('Publicado en el Feed de la comunidad exitosamente.')">Publicar a la Comunidad</button>
+                        </div>
+                    </div>
+
+                    <!-- Lista simplificada de ultimos socios -->
+                    <div class="card mt-4">
+                        <h3 class="mb-4">Últimos movimientos</h3>
+                        <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 12px 0;">Socio</th>
+                                    <th style="padding: 12px 0;">Estado</th>
+                                    <th style="padding: 12px 0;">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-socios-admin">
+                                <!-- Llenado por JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- VISTA 3: PANEL DEL SOCIO (ESTILO APP MÓVIL) -->
+        <main id="view-socio" class="view">
+            <div class="app-container">
+                <header class="app-header">
+                    <div>
+                        <h2 style="font-size: 1.25rem;">Hola, Juan 👋</h2>
+                        <span style="color: var(--text-muted); font-size: 0.85rem;" id="club-name-header">Green Roots CC</span>
+                    </div>
+                    <div class="club-avatar" style="background:var(--secondary)">J</div>
+                </header>
+
+                <div class="app-content">
+                    
+                    <!-- Tarjeta de Membresía -->
+                    <div class="membership-card">
+                        <i class="fa-solid fa-leaf" style="position:absolute; right:-20px; top:-20px; font-size: 8rem; opacity: 0.1"></i>
+                        <h2>Socio #142</h2>
+                        <div class="status">Estado: <strong style="color: var(--success); background: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem;">Activo al día</strong></div>
+                        <div class="club-name">Green Roots CC</div>
+                    </div>
+
+                    <!-- Boton pago rapido -->
+                    <button class="btn btn-primary mb-4" style="width: 100%; box-shadow: var(--shadow-sm)" onclick="alert('Simulando pasarela externa o información bancaria para cumplir con normativas.')">
+                        <i class="fa-solid fa-credit-card" style="margin-right: 8px;"></i> Pagar cuota de Octubre
+                    </button>
+
+                    <h3 style="margin: 24px 0 16px; font-size: 1.1rem;">Comunidad</h3>
+                    
+                    <!-- Feed Container -->
+                    <div id="feed-container">
+                        <!-- Feed Renderizado por Javascript -->
+                    </div>
+
+                </div>
+
+                <nav class="app-nav-bottom">
+                    <div class="app-nav-item active">
+                        <i class="fa-solid fa-house" style="font-size: 1.25rem; margin-bottom: 4px;"></i>
+                        <span>Inicio</span>
+                    </div>
+                    <div class="app-nav-item">
+                        <i class="fa-solid fa-comment-dots" style="font-size: 1.25rem; margin-bottom: 4px;"></i>
+                        <span>Comunidad</span>
+                    </div>
+                    <div class="app-nav-item">
+                        <i class="fa-solid fa-book-open" style="font-size: 1.25rem; margin-bottom: 4px;"></i>
+                        <span>Guías</span>
+                    </div>
+                    <div class="app-nav-item">
+                        <i class="fa-solid fa-shop" style="font-size: 1.25rem; margin-bottom: 4px;"></i>
+                        <span>Tienda</span>
+                    </div>
+                </nav>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
